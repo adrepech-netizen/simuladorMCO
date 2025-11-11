@@ -1,0 +1,15 @@
+body {
+    font-family: 'Inter', sans-serif;
+    /* CodePen aplica esto al iframe de vista previa */
+    background-color: #f3f4f6; /* bg-gray-100 */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+canvas {
+    cursor: crosshair;
+    border-radius: 0.5rem;
+}
