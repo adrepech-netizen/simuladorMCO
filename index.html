@@ -1,329 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>MCO explicación</title>
-    <link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador Interactivo de MCO</title>
+    <title>Simulador Interactivo de MCO - Dr. Pech</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        canvas {
-            cursor: crosshair;
-            border-radius: 0.5rem;
-        }
+        body { font-family: 'Inter', sans-serif; }
+        canvas { cursor: crosshair; border-radius: 0.5rem; }
+        .prose-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .prose-table th, .prose-table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        .prose-table th { background-color: #f8fafc; font-weight: 600; }
     </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-3xl">
+<body class="bg-gray-100 min-h-screen p-4 md:p-10">
+
+    <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-4xl mx-auto">
         
-        <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-2">
-            Simulador de Econometría 
-        </h1>
-        <h2 class="text-xl md:text-2xl font-light text-center text-blue-600 mb-6">
-            Mínimos Cuadrados Ordinarios (MCO)
-        </h2> 
-        <p class="text-center">
-            Autor: Dr. Adrián Eduardo Pech Quijano
-        </p>
+        <div class="text-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+                Simulador de Econometría 
+            </h1>
+            <h2 class="text-xl md:text-2xl font-light text-blue-600 mb-4">
+                Mínimos Cuadrados Ordinarios (MCO)
+            </h2> 
+            <div class="text-gray-500 text-sm">
+                <p class="font-medium">Autor: Dr. Adrián Eduardo Pech Quijano</p>
+                <p>Fecha: 3 de octubre de 2025</p>
+            </div>
+        </div>
       
-        <!-- Contenedor del Simulador -->
-        <div class="flex flex-col md:flex-row gap-6">
-            
-            <!-- Panel de Estadísticas (Izquierda en desktop, Arriba en móvil) -->
-            <div class="w-full md:w-1/3 bg-gray-50 p-4 rounded-lg border">
-                <h3 class="font-semibold text-lg mb-4 text-gray-700">Estadísticas de Regresión</h3>
-                
+        <div class="flex flex-col md:flex-row gap-6 mb-10">
+            <div class="w-full md:w-1/3 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h3 class="font-semibold text-lg mb-4 text-gray-700 border-b pb-2">Estadísticas</h3>
                 <div class="space-y-3">
                     <div>
-                        <span class="text-sm font-medium text-gray-500 block">Ecuación de Regresión:</span>
-                        <span id="equation" class="text-lg font-mono text-blue-700 block h-6">y = ...</span>
+                        <span class="text-xs font-medium text-gray-500 block uppercase tracking-wider">Ecuación:</span>
+                        <span id="equation" class="text-base font-mono text-blue-700 block h-6">y = ...</span>
                     </div>
                     <div>
-                        <span class="text-sm font-medium text-gray-500 block">R-Cuadrado (R²):</span>
-                        <span id="r-squared" class="text-lg font-mono text-blue-700 block h-6">...</span>
+                        <span class="text-xs font-medium text-gray-500 block uppercase tracking-wider">R-Cuadrado (R²):</span>
+                        <span id="r-squared" class="text-base font-mono text-blue-700 block h-6">...</span>
                     </div>
                     <div>
-                        <span class="text-sm font-medium text-gray-500 block">Intercepto (β₀):</span>
-                        <span id="intercept" class="text-lg font-mono text-blue-700 block h-6">...</span>
+                        <span class="text-xs font-medium text-gray-500 block uppercase tracking-wider">Intercepto (β₀):</span>
+                        <span id="intercept" class="text-base font-mono text-blue-700 block h-6">...</span>
                     </div>
                     <div>
-                        <span class="text-sm font-medium text-gray-500 block">Pendiente (β₁):</span>
-                        <span id="slope" class="text-lg font-mono text-blue-700 block h-6">...</span>
-                    </div>
-                    <div>
-                        <span class="text-sm font-medium text-gray-500 block">Puntos (n):</span>
-                        <span id="n-points" class="text-lg font-mono text-blue-700 block h-6">0</span>
+                        <span class="text-xs font-medium text-gray-500 block uppercase tracking-wider">Pendiente (β₁):</span>
+                        <span id="slope" class="text-base font-mono text-blue-700 block h-6">...</span>
                     </div>
                 </div>
-
                 <hr class="my-4">
-
-                <div class="flex items-center space-x-2">
-                    <input type="checkbox" id="show-residuals" class="h-4 w-4 rounded text-blue-600 focus:ring-blue-500">
+                <div class="flex items-center space-x-2 mb-4">
+                    <input type="checkbox" id="show-residuals" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
                     <label for="show-residuals" class="text-sm font-medium text-gray-700">Mostrar Residuos</label>
                 </div>
-                
-                <button id="clear-button" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg mt-6 transition duration-200">
+                <button id="clear-button" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-lg transition duration-200 shadow-sm">
                     Limpiar Gráfico
                 </button>
             </div>
 
-            <!-- Canvas (Derecha en desktop, Abajo en móvil) -->
             <div class="w-full md:w-2/3">
-                <canvas id="regression-canvas" class="bg-white border border-gray-300 w-full"></canvas>
+                <canvas id="regression-canvas" class="bg-white border border-gray-300 w-full shadow-inner"></canvas>
+                <p class="mt-2 text-xs text-gray-400 text-center italic">Haz clic en el área blanca para agregar puntos de datos</p>
             </div>
-
         </div>
 
-        <!-- Explicación -->
-        <div class="mt-6 text-sm text-gray-600">
-            <p><strong>Instrucciones:</strong> Haz clic en el área blanca del gráfico para agregar puntos de datos. Observa cómo la línea de regresión (azul) y las estadísticas se actualizan al instante. Un punto "outlier" (atípico) puede cambiar drásticamente la pendiente.</p>
-        </div>
+        <div class="bg-gray-50 p-6 md:p-8 rounded-lg border border-gray-200 text-gray-700">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Objetivo del Recurso Digital para Econometría I</h3>
+            <p class="mb-4 text-sm leading-relaxed">
+                El objetivo principal de este recurso es facilitar la comprensión práctica y la aplicación de los métodos econométricos a fenómenos económicos reales, que es el fin último de la disciplina.
+            </p>
+            
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-8">
+                <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                    <strong class="text-blue-600 block mb-1">Reforzar la Teoría</strong>
+                    Explicaciones sobre MRLC, supuestos de MCO y sus propiedades.
+                </li>
+                <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                    <strong class="text-blue-600 block mb-1">Habilidades con Software</strong>
+                    Guías para practicar estimación e inferencia con R, Stata o Python.
+                </li>
+                <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                    <strong class="text-blue-600 block mb-1">Material Accesible</strong>
+                    Centralización de notas, lecturas y videos para el repaso autónomo.
+                </li>
+                <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
+                    <strong class="text-blue-600 block mb-1">Interacción</strong>
+                    Espacios para resolver dudas sobre aspectos teóricos y prácticos.
+                </li>
+            </ul>
 
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Vínculo con el Programa de Unidad de Aprendizaje</h3>
+            <div class="overflow-x-auto shadow-sm rounded-lg">
+                <table class="prose-table text-sm bg-white">
+                    <thead>
+                        <tr>
+                            <th>Componente del Programa</th>
+                            <th>Vinculación con el Recurso Digital</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">Objetivo General</td>
+                            <td>Ofrece ejemplos prácticos y datos reales para aplicar los modelos vistos en clase.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Contenido Temático</td>
+                            <td>Estructurado por unidades (MCO, Inferencia, Heterocedasticidad) con código de software.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Estrategias Didácticas</td>
+                            <td>Actúa como laboratorio virtual, proporcionando datasets y guías de resolución.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">Resultados de Aprendizaje</td>
+                            <td>Desarrolla la competencia de construir, estimar y evaluar modelos con fines analíticos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-6 text-sm italic text-center text-gray-500">
+                "Este recurso transforma la teoría del aula en habilidades analíticas concretas."
+            </p>
+        </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const canvas = document.getElementById('regression-canvas');
             const ctx = canvas.getContext('2d');
-            
-            // Ajustar tamaño del canvas al contenedor
             const canvasContainer = canvas.parentElement;
-            let canvasWidth = canvasContainer.clientWidth;
-            let canvasHeight = canvasWidth * 0.75; // Proporción 4:3
-            canvas.width = canvasWidth;
-            canvas.height = canvasHeight;
+            
+            const adjustCanvas = () => {
+                canvas.width = canvasContainer.clientWidth;
+                canvas.height = canvas.width * 0.70;
+            };
+            adjustCanvas();
 
-            // Elementos del DOM para estadísticas
             const eqEl = document.getElementById('equation');
             const r2El = document.getElementById('r-squared');
             const b0El = document.getElementById('intercept');
             const b1El = document.getElementById('slope');
-            const nEl = document.getElementById('n-points');
             const clearBtn = document.getElementById('clear-button');
             const showResidualsEl = document.getElementById('show-residuals');
 
             let points = [];
-            let regressionStats = {};
-
-            // --- Lógica del Canvas ---
+            let stats = {};
+            const padding = 20;
 
             function draw() {
-                // Limpiar canvas
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                // Dibujar ejes (simplificado)
-                ctx.strokeStyle = '#cbd5e1'; // cool-gray-300
+                ctx.strokeStyle = '#e2e8f0';
                 ctx.lineWidth = 1;
-                // Eje Y
-                ctx.beginPath();
-                ctx.moveTo(10, 0);
-                ctx.lineTo(10, canvas.height - 10);
-                ctx.stroke();
-                // Eje X
-                ctx.beginPath();
-                ctx.moveTo(10, canvas.height - 10);
-                ctx.lineTo(canvas.width, canvas.height - 10);
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(padding, 0); ctx.lineTo(padding, canvas.height - padding); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(padding, canvas.height - padding); ctx.lineTo(canvas.width, canvas.height - padding); ctx.stroke();
 
-                // Dibujar puntos
-                ctx.fillStyle = '#3b82f6'; // blue-500
+                ctx.fillStyle = '#3b82f6';
                 points.forEach(p => {
-                    const canvasCoords = toCanvasCoords(p);
-                    ctx.beginPath();
-                    ctx.arc(canvasCoords.x, canvasCoords.y, 5, 0, 2 * Math.PI);
-                    ctx.fill();
+                    const c = toCanvas(p);
+                    ctx.beginPath(); ctx.arc(c.x, c.y, 5, 0, Math.PI * 2); ctx.fill();
                 });
 
-                // Dibujar línea de regresión si hay suficientes puntos
                 if (points.length >= 2) {
-                    const stats = regressionStats;
-                    
-                    // Coordenadas de inicio y fin de la línea
-                    const x0 = 0;
-                    const y0 = stats.b0 + stats.b1 * x0;
-                    const x1 = 100;
-                    const y1 = stats.b0 + stats.b1 * x1;
-
-                    const start = toCanvasCoords({ x: x0, y: y0 });
-                    const end = toCanvasCoords({ x: x1, y: y1 });
-
-                    ctx.strokeStyle = '#2563eb'; // blue-600
+                    const p1 = toCanvas({ x: 0, y: stats.b0 });
+                    const p2 = toCanvas({ x: 100, y: stats.b0 + stats.b1 * 100 });
+                    ctx.strokeStyle = '#2563eb';
                     ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(start.x, start.y);
-                    ctx.lineTo(end.x, end.y);
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
 
-                    // Dibujar residuos si está activado
                     if (showResidualsEl.checked) {
-                        ctx.strokeStyle = '#ef4444'; // red-500
-                        ctx.lineWidth = 1;
-                        ctx.setLineDash([2, 2]);
+                        ctx.strokeStyle = '#ef4444';
+                        ctx.setLineDash([3, 3]);
                         points.forEach(p => {
-                            const yPred = stats.b0 + stats.b1 * p.x;
-                            const actual = toCanvasCoords(p);
-                            const predicted = toCanvasCoords({ x: p.x, y: yPred });
-                            
-                            ctx.beginPath();
-                            ctx.moveTo(actual.x, actual.y);
-                            ctx.lineTo(predicted.x, predicted.y);
-                            ctx.stroke();
+                            const actual = toCanvas(p);
+                            const pred = toCanvas({ x: p.x, y: stats.b0 + stats.b1 * p.x });
+                            ctx.beginPath(); ctx.moveTo(actual.x, actual.y); ctx.lineTo(pred.x, pred.y); ctx.stroke();
                         });
                         ctx.setLineDash([]);
                     }
                 }
             }
 
-            // --- Lógica de MCO ---
+            function solve() {
+                if (points.length < 2) { stats = {}; updateUI(); return; }
+                let n = points.length, sX = 0, sY = 0, sXY = 0, sX2 = 0, sY2 = 0;
+                points.forEach(p => { sX += p.x; sY += p.y; sXY += p.x * p.y; sX2 += p.x * p.x; sY2 += p.y * p.y; });
+                const den = (sX2 - (sX * sX) / n);
+                if (Math.abs(den) < 1e-10) return;
+                const b1 = (sXY - (sX * sY) / n) / den;
+                const b0 = (sY / n) - b1 * (sX / n);
+                let ssT = 0, ssR = 0, avgY = sY / n;
+                points.forEach(p => { ssT += (p.y - avgY)**2; ssR += (p.y - (b0 + b1 * p.x))**2; });
+                stats = { b0, b1, r2: ssT ? 1 - (ssR / ssT) : 1, n };
+                updateUI();
+            }
 
-            function calculateOLS() {
-                if (points.length < 2) {
-                    regressionStats = {};
-                    updateStatsUI();
-                    return;
+            function updateUI() {
+                eqEl.textContent = stats.n ? `y = ${stats.b0.toFixed(2)} + ${stats.b1.toFixed(2)}x` : 'y = ...';
+                r2El.textContent = stats.n ? stats.r2.toFixed(4) : '...';
+                b0El.textContent = stats.n ? stats.b0.toFixed(4) : '...';
+                b1El.textContent = stats.n ? stats.b1.toFixed(4) : '...';
+            }
+
+            const toCanvas = p => ({
+                x: (p.x * (canvas.width - 2 * padding) / 100) + padding,
+                y: canvas.height - (p.y * (canvas.height - 2 * padding) / 100) - padding
+            });
+
+            const toData = e => {
+                const r = canvas.getBoundingClientRect();
+                return {
+                    x: (e.clientX - r.left - padding) * 100 / (canvas.width - 2 * padding),
+                    y: (canvas.height - (e.clientY - r.top) - padding) * 100 / (canvas.height - 2 * padding)
+                };
+            };
+
+            canvas.addEventListener('mousedown', e => { 
+                const p = toData(e); 
+                if(p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100) {
+                    points.push(p); solve(); draw(); 
                 }
-
-                let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
-                const n = points.length;
-
-                points.forEach(p => {
-                    sumX += p.x;
-                    sumY += p.y;
-                    sumXY += p.x * p.y;
-                    sumX2 += p.x * p.x;
-                    sumY2 += p.y * p.y;
-                });
-
-                const meanX = sumX / n;
-                const meanY = sumY / n;
-
-                // Calcular pendiente (b1) e intercepto (b0)
-                const denominator = (sumX2 - n * meanX * meanX);
-                // Evitar división por cero si todos los X son iguales
-                if (Math.abs(denominator) < 1e-10) { 
-                    regressionStats = {};
-                    updateStatsUI();
-                    return; 
-                }
-
-                const b1 = (sumXY - n * meanX * meanY) / denominator;
-                const b0 = meanY - b1 * meanX;
-
-                // Calcular R-cuadrado
-                let ssTotal = 0; // Suma total de cuadrados
-                let ssResidual = 0; // Suma residual de cuadrados
-
-                points.forEach(p => {
-                    const yPred = b0 + b1 * p.x;
-                    ssTotal += (p.y - meanY) * (p.y - meanY);
-                    ssResidual += (p.y - yPred) * (p.y - yPred);
-                });
-
-                const rSquared = (Math.abs(ssTotal) < 1e-10) ? 1 : 1 - (ssResidual / ssTotal);
-
-                regressionStats = { b0, b1, rSquared, n };
-                updateStatsUI();
-            }
-
-function updateStatsUI() {
-                const stats = regressionStats;
-                if (stats.n) {
-                    eqEl.textContent = `y = ${stats.b0.toFixed(2)} + ${stats.b1.toFixed(2)}x`;
-                    r2El.textContent = stats.rSquared.toFixed(4);
-                    b0El.textContent = stats.b0.toFixed(4);
-                    b1El.textContent = stats.b1.toFixed(4);
-                    nEl.textContent = stats.n;
-                } else {
-                    eqEl.textContent = 'y = ...';
-                    r2El.textContent = '...';
-                    b0El.textContent = '...';
-                    b1El.textContent = '...';
-                    nEl.textContent = points.length;
-                }
-            }
-
-            // --- Helpers de Coordenadas ---
-            // Asumimos un espacio de datos de 0-100 en X y 0-100 en Y
-            // Y el canvas tiene padding
-            const padding = 20;
-
-            function toDataCoords(event) {
-                const rect = canvas.getBoundingClientRect();
-                const scaleX = 100 / (canvas.width - 2 * padding);
-                const scaleY = 100 / (canvas.height - 2 * padding);
-                
-                let x = (event.clientX - rect.left - padding) * scaleX;
-                let y = (canvas.height - (event.clientY - rect.top) - padding) * scaleY; // Y invertido
-
-                // Restringir a los límites 0-100
-                x = Math.max(0, Math.min(100, x));
-                y = Math.max(0, Math.min(100, y));
-
-                return { x, y };
-            }
-
-            function toCanvasCoords(dataPoint) {
-                const scaleX = (canvas.width - 2 * padding) / 100;
-                const scaleY = (canvas.height - 2 * padding) / 100;
-                
-                const x = (dataPoint.x * scaleX) + padding;
-                const y = canvas.height - (dataPoint.y * scaleY) - padding; // Y invertido
-                
-                return { x, y };
-            }
-
-            // --- Event Listeners ---
-
-            canvas.addEventListener('click', (e) => {
-                const dataPoint = toDataCoords(e);
-                points.push(dataPoint);
-                calculateOLS();
-                draw();
             });
-
-            clearBtn.addEventListener('click', () => {
-                points = [];
-                regressionStats = {};
-                updateStatsUI();
-                draw();
-            });
-
-            showResidualsEl.addEventListener('change', () => {
-                draw();
-            });
-
-            // Redibujar en resize (responsive)
-            window.addEventListener('resize', () => {
-                canvasWidth = canvasContainer.clientWidth;
-                canvasHeight = canvasWidth * 0.75;
-                canvas.width = canvasWidth;
-                canvas.height = canvasHeight;
-                draw();
-            });
-
-            // Dibujo inicial
+            clearBtn.addEventListener('click', () => { points = []; stats = {}; updateUI(); draw(); });
+            showResidualsEl.addEventListener('change', draw);
+            window.addEventListener('resize', () => { adjustCanvas(); draw(); });
             draw();
-            updateStatsUI();
         });
     </script>
 </body>
-</html>
-    <script  src="./script.js"></script>
-
-  </body>
-  
 </html>
