@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador Interactivo de MCO - Dr. Pech</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         canvas { cursor: crosshair; border-radius: 0.5rem; }
@@ -70,25 +72,17 @@
         <div class="bg-gray-50 p-6 md:p-8 rounded-lg border border-gray-200 text-gray-700">
             <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Objetivo del Recurso Digital para Econometría I</h3>
             <p class="mb-4 text-sm leading-relaxed">
-                El objetivo principal de este recurso es facilitar la comprensión práctica y la aplicación de los métodos econométricos a fenómenos económicos reales, que es el fin último de la disciplina.
+                El objetivo principal de este recurso es facilitar la comprensión práctica y la aplicación de los métodos econométricos a fenómenos económicos reales.
             </p>
             
             <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-8">
                 <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
                     <strong class="text-blue-600 block mb-1">Reforzar la Teoría</strong>
-                    Explicaciones sobre MRLC, supuestos de MCO y sus propiedades.
+                    Explicaciones sobre MRLC y supuestos de MCO.
                 </li>
                 <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
                     <strong class="text-blue-600 block mb-1">Habilidades con Software</strong>
-                    Práctica de estimación con R, Stata, Python y uso de repositorios como Github.
-                </li>
-                <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
-                    <strong class="text-blue-600 block mb-1">Material Accesible</strong>
-                    Centralización de notas y recursos para el repaso autónomo.
-                </li>
-                <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
-                    <strong class="text-blue-600 block mb-1">Interacción</strong>
-                    Espacios para resolver dudas sobre aspectos teóricos y prácticos.
+                    Práctica para estimación e inferencia con paquetes estadísticos.
                 </li>
             </ul>
 
@@ -98,13 +92,12 @@
                     <thead>
                         <tr>
                             <th>Componente</th>
-                            <th>Vinculación</th>
+                            <th>Vinculación con el Recurso Digital</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr><td class="font-semibold">Objetivo General</td><td>Ejemplos prácticos y datos reales aplicados.</td></tr>
-                        <tr><td class="font-semibold">Contenido</td><td>Unidades de MCO, Inferencia y Heterocedasticidad.</td></tr>
-                        <tr><td class="font-semibold">Estrategias</td><td>Laboratorio virtual con datasets dinámicos.</td></tr>
+                        <tr><td class="font-semibold">Estrategias Didácticas</td><td>Actúa como laboratorio virtual de experimentación.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -113,18 +106,18 @@
 
     <div class="bg-gray-800 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-4xl mx-auto mt-10 text-gray-200 border border-gray-700 mb-10">
         <div class="border-b border-gray-600 pb-4 mb-6 text-center">
-            <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Guía Instruccional del Objeto de Aprendizaje</h2>
-            <p class="text-blue-400 font-medium">Econometría I: Fundamentos de Estimación por MCO</p>
+            <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Guía Instruccional</h2>
+            <p class="text-blue-400 font-medium">Econometría I: Fundamentos de MCO</p>
         </div>
 
         <section class="mb-8">
             <h3 class="text-xl font-semibold text-blue-300 mb-3 flex items-center">
                 <span class="mr-2">🎯</span> Objetivos de Aprendizaje
             </h3>
-            <ul class="list-disc ml-6 space-y-2 text-sm text-gray-300">
-                <li><strong>Diferenciación Conceptual:</strong> Distinguir entre el valor observado ($Y$) y el valor estimado ($\hat{Y}$).</li>
-                <li><strong>Geometría de la Regresión:</strong> Comprender que la recta de MCO minimiza la suma de los residuos al cuadrado ($\sum \hat{u}_i^2$).</li>
-                <li><strong>Evaluación de Ajuste:</strong> Interpretar el $R^2$ como la proporción de varianza explicada.</li>
+            <ul class="list-disc ml-6 space-y-3 text-sm md:text-base text-gray-300">
+                <li><strong>Diferenciación Conceptual:</strong> Distinguir entre el valor observado (\(Y\)) y el valor estimado (\(\hat{Y}\)).</li>
+                <li><strong>Geometría de la Regresión:</strong> Comprender que la recta de MCO minimiza la suma de los residuos al cuadrado (\(\sum \hat{u}_i^2\)).</li>
+                <li><strong>Evaluación de Ajuste:</strong> Interpretar el \(R^2\) como la proporción de varianza explicada.</li>
             </ul>
         </section>
 
@@ -134,22 +127,26 @@
             </h3>
             <div class="space-y-4 text-sm leading-relaxed">
                 <p>
-                    Al activar <strong class="text-white">"Mostrar Residuos"</strong>, se revela el error del modelo. En econometría, el residuo es:
-                    <code class="bg-black px-2 py-1 rounded text-green-400 font-mono italic text-xs">eᵢ = Yᵢ - Ŷᵢ</code>
+                    Al activar <strong class="text-white">"Mostrar Residuos"</strong>, se visualiza el error del modelo. Formalmente:
+                    <div class="text-center bg-black/40 py-2 my-2 rounded font-mono text-green-400">
+                        \( e_i = Y_i - \hat{Y}_i \)
+                    </div>
                 </p>
+
+                
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                     <div>
                         <h4 class="font-bold text-white mb-2 underline decoration-blue-500">¿Qué observar?</h4>
                         <ul class="list-none space-y-2 text-gray-400 italic">
-                            <li>• <strong class="text-gray-200">Líneas Rojas:</strong> Distancia vertical del dato a la recta. MCO minimiza el cuadrado de estas longitudes.</li>
-                            <li>• <strong class="text-gray-200">Outliers:</strong> Agrega un punto lejano y observa cómo la pendiente se ajusta para reducir ese error.</li>
+                            <li>• <strong class="text-gray-200">Líneas Rojas:</strong> Representan la falla de predicción. MCO busca que el promedio de estas distancias sea cero.</li>
+                            <li>• <strong class="text-gray-200">Outliers:</strong> Añade un punto lejano y observa cómo la línea azul se "mueve" hacia él.</li>
                         </ul>
                     </div>
                     <div>
                         <h4 class="font-bold text-white mb-2 underline decoration-blue-500">Implicación Teórica</h4>
                         <p class="text-gray-400">
-                            Para que el estimador sea insesgado y óptimo (ELME), los residuos deben ser aleatorios. Si ves patrones (ej. forma de embudo), estarías detectando Heterocedasticidad.
+                            Para que el estimador sea ELME (óptimo), los residuos deben ser aleatorios. Patrones visuales sugieren problemas como la Heterocedasticidad.
                         </p>
                     </div>
                 </div>
@@ -161,7 +158,7 @@
                 <span class="mr-2">🏁</span> Conclusión
             </h3>
             <p class="text-sm text-gray-300 italic border-l-4 border-blue-500 pl-4">
-                Este objeto de aprendizaje permite pasar de la abstracción matemática a la intuición analítica, sentando las bases para la inferencia estadística avanzada.
+                Este simulador permite al estudiante desarrollar intuición analítica, fundamental antes de utilizar softwares más complejos como Stata o R.
             </p>
         </section>
     </div>
