@@ -80,11 +80,11 @@
                 </li>
                 <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
                     <strong class="text-blue-600 block mb-1">Habilidades con Software</strong>
-                    Guías para practicar estimación e inferencia con R, Stata, Python o culaquier otro paquete estadístico así como repositorios para contender los recursos como Github entre otros.
+                    Práctica de estimación con R, Stata, Python y uso de repositorios como Github.
                 </li>
                 <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
                     <strong class="text-blue-600 block mb-1">Material Accesible</strong>
-                    Centralización de notas, lecturas y videos para el repaso autónomo.
+                    Centralización de notas y recursos para el repaso autónomo.
                 </li>
                 <li class="bg-white p-3 rounded border border-gray-100 shadow-sm">
                     <strong class="text-blue-600 block mb-1">Interacción</strong>
@@ -92,39 +92,78 @@
                 </li>
             </ul>
 
-            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Vínculo con el Programa de Unidad de Aprendizaje</h3>
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Vínculo con el Programa</h3>
             <div class="overflow-x-auto shadow-sm rounded-lg">
                 <table class="prose-table text-sm bg-white">
                     <thead>
                         <tr>
-                            <th>Componente del Programa</th>
-                            <th>Vinculación con el Recurso Digital</th>
+                            <th>Componente</th>
+                            <th>Vinculación</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="font-semibold">Objetivo General</td>
-                            <td>Ofrece ejemplos prácticos y datos reales para aplicar los modelos vistos en clase.</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold">Contenido Temático</td>
-                            <td>Estructurado por unidades (MCO, Inferencia, Heterocedasticidad) con código de software.</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold">Estrategias Didácticas</td>
-                            <td>Actúa como laboratorio virtual, proporcionando datasets y guías de resolución.</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold">Resultados de Aprendizaje</td>
-                            <td>Desarrolla la competencia de construir, estimar y evaluar modelos con fines analíticos.</td>
-                        </tr>
+                        <tr><td class="font-semibold">Objetivo General</td><td>Ejemplos prácticos y datos reales aplicados.</td></tr>
+                        <tr><td class="font-semibold">Contenido</td><td>Unidades de MCO, Inferencia y Heterocedasticidad.</td></tr>
+                        <tr><td class="font-semibold">Estrategias</td><td>Laboratorio virtual con datasets dinámicos.</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="mt-6 text-sm italic text-center text-gray-500">
-                "Este recurso transforma la teoría del aula en habilidades analíticas concretas."
-            </p>
         </div>
+    </div>
+
+    <div class="bg-gray-800 p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-4xl mx-auto mt-10 text-gray-200 border border-gray-700 mb-10">
+        <div class="border-b border-gray-600 pb-4 mb-6 text-center">
+            <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Guía Instruccional del Objeto de Aprendizaje</h2>
+            <p class="text-blue-400 font-medium">Econometría I: Fundamentos de Estimación por MCO</p>
+        </div>
+
+        <section class="mb-8">
+            <h3 class="text-xl font-semibold text-blue-300 mb-3 flex items-center">
+                <span class="mr-2">🎯</span> Objetivos de Aprendizaje
+            </h3>
+            <ul class="list-disc ml-6 space-y-2 text-sm text-gray-300">
+                <li><strong>Diferenciación Conceptual:</strong> Distinguir entre el valor observado ($Y$) y el valor estimado ($\hat{Y}$).</li>
+                <li><strong>Geometría de la Regresión:</strong> Comprender que la recta de MCO minimiza la suma de los residuos al cuadrado ($\sum \hat{u}_i^2$).</li>
+                <li><strong>Evaluación de Ajuste:</strong> Interpretar el $R^2$ como la proporción de varianza explicada.</li>
+            </ul>
+        </section>
+
+        <section class="mb-8 bg-gray-900/50 p-5 rounded-lg border border-blue-900/30">
+            <h3 class="text-xl font-semibold text-blue-300 mb-4 flex items-center">
+                <span class="mr-2">🔍</span> Punto 2: Diagnóstico y Visualización de Residuos
+            </h3>
+            <div class="space-y-4 text-sm leading-relaxed">
+                <p>
+                    Al activar <strong class="text-white">"Mostrar Residuos"</strong>, se revela el error del modelo. En econometría, el residuo es:
+                    <code class="bg-black px-2 py-1 rounded text-green-400 font-mono italic text-xs">eᵢ = Yᵢ - Ŷᵢ</code>
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    <div>
+                        <h4 class="font-bold text-white mb-2 underline decoration-blue-500">¿Qué observar?</h4>
+                        <ul class="list-none space-y-2 text-gray-400 italic">
+                            <li>• <strong class="text-gray-200">Líneas Rojas:</strong> Distancia vertical del dato a la recta. MCO minimiza el cuadrado de estas longitudes.</li>
+                            <li>• <strong class="text-gray-200">Outliers:</strong> Agrega un punto lejano y observa cómo la pendiente se ajusta para reducir ese error.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white mb-2 underline decoration-blue-500">Implicación Teórica</h4>
+                        <p class="text-gray-400">
+                            Para que el estimador sea insesgado y óptimo (ELME), los residuos deben ser aleatorios. Si ves patrones (ej. forma de embudo), estarías detectando Heterocedasticidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="text-xl font-semibold text-blue-300 mb-3 flex items-center">
+                <span class="mr-2">🏁</span> Conclusión
+            </h3>
+            <p class="text-sm text-gray-300 italic border-l-4 border-blue-500 pl-4">
+                Este objeto de aprendizaje permite pasar de la abstracción matemática a la intuición analítica, sentando las bases para la inferencia estadística avanzada.
+            </p>
+        </section>
     </div>
 
     <script>
